@@ -1,0 +1,3 @@
+ I have created a new storage utility object called bim, which let's you store 20 zettabytes of data. How this works is you get ~5 quintillion slots of storage, and each slot can hold 1976 characters of data. Use strings if you need indices greater than 9 quadrillion (because js max safe integer limit). Also it has a built in rate limit which matches the api rate limit. This is a low-level abstraction. You should be able to build higher level stuff on this ( hash tables, checksums, pointers, etc.).
+
+To try, do bim.set(1,"bloxd",api.log) in one code block and then bim.get(1,api.log) in another code block
