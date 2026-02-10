@@ -1,0 +1,20 @@
+I made this code to show custom titles at any location on the screen. To use, copy all the following code in world code:
+
+Show a title with
+```js
+showTitle(playerId, text, style, offset, fadeInfo)
+```
+The arguments:
+- `playerId`: The player to show the title
+- `text`: The text to show. `string` or `CustomTextStyling`
+Optional: 
+- `style`: `object` with the optional keys `color`, `fontSize`, `targetOpacity` to set the style for `string` as `text`
+- `offset`: `object` with the optional keys `offsetX` and `offsetY` to move the title on the screen.
+- `fadeInfo`: `object` with the optional keys `fadeInSeconds`, `holdSeconds` and `fadeOutSeconds` to control how long the title will stay. 
+
+### IMPORTANT
+You can't use `holdSeconds` lower than 1 and `targetOpacity` 1 or higher.
+
+```operations=new Set;const activeTitles=new Map;function tick(){for(const t of operations)try{"delete"==t.func(t)&&operations.delete(t)}catch(e){throw operations.delete(t),e}}function showTitle(t,e,{fontSize:o="60px",color:n="#ffffff",targetOpacity:s=.99}={},{offsetX:a=0,offsetY:i=0}={},{fadeInSeconds:f=1,holdSeconds:d=1,fadeOutSeconds:l=1}={}){if(activeTitles.has(t)){const e=activeTitles.get(t);operations.delete(e),activeTitles.delete(t)}function c(t,e,o=.99){const n=t*e;return 1-Math.pow(1-o,1/n)}f=Math.max(f,.06),l=Math.max(l,.06),d=Math.max(d,.06);const r=Date.now();i=-Math.round(i/28),a=Math.round(.8*a);const M=[{str:"\n".repeat(Math.max(i,0)),style:{fontSize:"0.1vh"}},{str:" ".repeat(Math.max(a,0)),style:{fontSize:"0.1vw"}}],p=[{str:" ".repeat(-Math.min(a,0)),style:{fontSize:"0.1vw"}},{str:"\n".repeat(-Math.min(i,0)),style:{fontSize:"0.1vh"}}];api.log(M,p);const h=c(20,f,s),u=c(20,1,s),y=function(t,e,o=.01){const n=t*e;return 1-Math.pow(o,1/n)}(20,l,.01),w={p:t,d:r,txt:e,i:e instanceof Array,fs:o,col:n,oIn:h,oHold:u,oOut:y,fadeInMs:1e3*f,holdMs:1e3*d,fadeOutMs:1e3*l,func:t=>{const e=Date.now()-t.d;function o(e){return t.i?t.txt.map((t=>({str:t.str,style:{...t.style,opacity:e}}))):[{str:t.txt,style:{fontSize:t.fs,color:t.col,opacity:e}}]}if(e<t.fadeInMs)api.sendFlyingMiddleMessage(t.p,[...M,...o(t.oIn),...p],0);else if(e<t.fadeInMs+t.holdMs)api.sendFlyingMiddleMessage(t.p,[...M,...o(t.oHold),...p],0);else{if(!(e<t.fadeInMs+t.holdMs+t.fadeOutMs))return"delete";api.sendFlyingMiddleMessage(t.p,[...M,...o(t.oOut),...p],0)}}};operations.add(w),activeTitles.set(t,w)}``
+
+```showTitle(playerId, text, style, offset, fadeInfo)```

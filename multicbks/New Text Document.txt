@@ -1,0 +1,32 @@
+I made a code that allows you to use multiple same type callbacks at once. E.g. you can have 2 onPlayerJoin-Callbacks that will be called one after another. 
+
+multi_callbacks={onPlayerJoin[]},callbacks=tick onClose onPlayerJoin onPlayerLeave onPlayerJump onRespawnRequest playerCommand onPlayerChat onPlayerChangeBlock onPlayerDropItem onPlayerPickedUpItem onPlayerSelectInventorySlot onBlockStand onPlayerAttemptCraft onPlayerCraft onPlayerAttemptOpenChest onPlayerOpenedChest onPlayerMoveItemOutOfInventory onPlayerMoveInvenItem onPlayerMoveItemIntoIdxs onPlayerSwapInvenSlots onPlayerMoveInvenItemWithAmt onPlayerAttemptAltAction onPlayerAltAction onPlayerClick onClientOptionUpdated onMobSettingUpdated onInventoryUpdated onChestUpdated onWorldChangeBlock onCreateBloxdMeshEntity onEntityCollision onPlayerAttemptSpawnMob onWorldAttemptSpawnMob onPlayerSpawnMob onWorldSpawnMob onWorldAttemptDespawnMob onMobDespawned onPlayerAttack onPlayerDamagingOtherPlayer onPlayerDamagingMob onMobDamagingPlayer onMobDamagingOtherMob onPlayerKilledOtherPlayer onMobKilledPlayer onPlayerKilledMob onMobKilledOtherMob onPlayerPotionEffect onPlayerDamagingMeshEntity onPlayerBreakMeshEntity onPlayerUsedThrowable onPlayerThrowableHitTerrain onTouchscreenActionButton onTaskClaimed onChunkLoaded onPlayerRequestChunk onItemDropCreated onPlayerStartChargingItem onPlayerFinishChargingItem doPeriodicSave.split( );for(const e of callbacks)multi_callbacks[e]=[];function __init__(){for(const e of callbacks)multi_callbacks[e].length0&&(globalThis[e]=(n,o,a,t,l,r,i,y,c,P)={for(const m of multi_callbacks[e])m(n,o,a,t,l,r,i,y,c,P)})}function addCb(e,n){if(!callbacks.includes(e))throw{nameArgumentError,messageargument #1 expected valid callback name};if(function!=typeof n)throw{nameArgumentError,messageargument #2 expected function};multi_callbacks[e].push(n)}
+
+
+After you defined all multi-callbacks, you need to type __init__(). Look in first comments for how to use.
+WBSTP [Codes free with credits]
+
+OP
+ — 62625, 438 PM
+HOW TO REGISTER MULTI CALLBACKS
+First, you shouldn't use normal callbacks when using multi-callbacks. It can cause many errors.
+
+To register a multi callback, type the following
+
+addCb(Replace this text with your callback name, (arg1, arg2, ...) = {
+
+   Your Code here 
+
+})
+
+ OR use this 
+
+addCb(Replace this text with your callback name, function (arg1, arg2, ...){
+
+   Your Code here 
+
+}) 
+A very good thing is All people who create help codes for lobbys, e.g. the 3D Text Sign Code, can add a version for the multi-callbacks engine to make it easier to use them if you use some callbacks too. You only need to register your callbacks too with the multi-callbacks engine, and it will execute both.
+This uses an intelligent system to prevent unused callbacks. A callback will only be created if there's at least one multi-callback for it.
+WBSTP [Codes free with credits]
+ changed the post title MULTI CALLBACKS Use multiple callbacks of the same type!
